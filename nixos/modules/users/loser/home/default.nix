@@ -111,6 +111,7 @@ in
       ncg = "sudo nix-collect-garbage";
       ff = "fastfetch";
       lg = "lazygit";
+      nv = "nvim";
     };
   };
 
@@ -118,8 +119,9 @@ in
     enable = true;
     settings.alias = {
       st = "status";
-      co = "checkout";
       br = "branch";
+      sw = "switch";
+      co = "checkout";
       lg = "log --oneline --graph --decorate";
     };
   };

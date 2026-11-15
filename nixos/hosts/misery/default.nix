@@ -61,12 +61,12 @@
     clang-tools
     nodejs
 
-    jetbrains.idea
-    jdt-language-server
-    jdk21_headless
-    postgresql
-    lombok
     maven
+    postgresql
+    jdk21_headless
+    jdt-language-server
+    jetbrains.idea
+    lombok
 
     gh
     tmux
@@ -77,19 +77,19 @@
     hurl
     jq
 
-    brave
-    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
     spotify
     discord
-    kdenlive
     inkscape
+    kdenlive
     obs-studio
     libreoffice
-    showtime # GNOME video player
-    gapless  # Music Player
-    papers   # GNOME document viewer
-    loupe    # GNOME image viewer
+    showtime
+    gapless
+    papers
+    loupe
     vlc
+
+    inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # --- User Account ----------------------------------------------------------
