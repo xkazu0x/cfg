@@ -2,35 +2,46 @@
 
 {
   # --- Boot ------------------------------------------------------------------
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.configurationLimit = 10;
-  boot.loader.efi.canTouchEfiVariables = true;
-  # boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_zen;
+  boot = {
+    loader = {
+      systemd-boot = {
+        enable = true;
+        configurationLimit = 10;
+      };
+      efi.canTouchEfiVariables = true;
+    };
+  };
 
   # --- Network ---------------------------------------------------------------
-  networking.networkmanager.enable = true;
-  networking.firewall.enable = true;
+  networking = {
+    networkmanager.enable = true;
+    firewall.enable = true;
+  };
 
   # --- SSH Daemon ------------------------------------------------------------
-  services.openssh.enable = true;
-  services.openssh.settings = {
-    PasswordAuthentication = true;
-    PermitRootLogin = "no";
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = true;
+      PermitRootLogin = "no";
+    };
   };
 
 # --- Time & Locale ---------------------------------------------------------
   time.timeZone = "America/Sao_Paulo";
-  i18n.defaultLocale = "en_US.UTF-8";
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS        = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT    = "en_US.UTF-8";
-    LC_MONETARY       = "en_US.UTF-8";
-    LC_NAME           = "en_US.UTF-8";
-    LC_NUMERIC        = "en_US.UTF-8";
-    LC_PAPER          = "en_US.UTF-8";
-    LC_TELEPHONE      = "en_US.UTF-8";
-    LC_TIME           = "en_US.UTF-8";
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    extraLocaleSettings = {
+      LC_ADDRESS        = "en_US.UTF-8";
+      LC_IDENTIFICATION = "en_US.UTF-8";
+      LC_MEASUREMENT    = "en_US.UTF-8";
+      LC_MONETARY       = "en_US.UTF-8";
+      LC_NAME           = "en_US.UTF-8";
+      LC_NUMERIC        = "en_US.UTF-8";
+      LC_PAPER          = "en_US.UTF-8";
+      LC_TELEPHONE      = "en_US.UTF-8";
+      LC_TIME           = "en_US.UTF-8";
+    };
   };
 
   # --- Audio -----------------------------------------------------------------
@@ -40,34 +51,46 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
     wireplumber.enable = true;
   };
 
   # --- Nix Settings ----------------------------------------------------------
   nixpkgs.config.allowUnfree = true;
 
-  nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
-    trusted-users = [ "root" "@wheel" ];
-    warn-dirty = false;
-    max-jobs = 2;
-    cores = 0;
+  nix = {
+    settings = {
+      experimental-features = [ "nix-command" "flakes" ];
+      trusted-users = [ "root" "@wheel" ];
+      warn-dirty = false;
+      max-jobs = 2;
+      cores = 0;
+    };
+
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 30d";
+    };
+
+    optimise.automatic = true;
   };
 
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
+  # --- Memory ----------------------------------------------------------------
+  zramSwap = {
+    enable = true;
+    algorithm = "lz4";
+    memoryPercent = 50;
+    priority = 100;
   };
 
-  nix.optimise.automatic = true;
+  systemd.services.nix-daemon.serviceConfig.MemoryHigh = "70%";
 
   # --- Fonts -----------------------------------------------------------------
   fonts.packages = with pkgs; [ iosevka nerd-fonts.iosevka ];
 
   # --- Core Packages ---------------------------------------------------------
   environment.systemPackages = with pkgs; [
+    jq
     vim
     git
     curl
@@ -78,6 +101,9 @@
     unzip
     fastfetch
   ];
+
+  # --- Firmware Update Daemon ------------------------------------------------
+  # services.fwupd.enable = true;
 
   # --- System State Version --------------------------------------------------
   system.stateVersion = "26.05";

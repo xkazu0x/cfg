@@ -9,23 +9,13 @@
     ../../modules/gaming/default.nix
   ];
 
+  # --- Kernel ----------------------------------------------------------------
+  # kernelPackages = pkgs.linuxPackages_xanmod_latest;
+  boot.kernelPackages = pkgs.linuxPackages_zen;
+
   # --- Display Manager -------------------------------------------------------
   services.displayManager.ly.enable = true;
   services.displayManager.defaultSession = "niri";
-
-  # --- Swap ------------------------------------------------------------------
-  zramSwap = {
-    enable = true;
-    priority = 100;
-    algorithm = "lz4";
-    memoryPercent = 50;
-  };
-
-  swapDevices = [{
-    device = "/var/lib/swapfile";
-    size = 4096;
-    priority = 10;
-  }];
 
   # --- Programs --------------------------------------------------------------
   programs.appimage = {
@@ -61,22 +51,28 @@
     clang-tools
     nodejs
 
-    maven
-    postgresql
+    lombok
     jdk21_headless
     jdt-language-server
     jetbrains.idea
-    lombok
+
+    postgresql
+    mariadb
+
+    # insomnia
+    # postman
+    bruno
 
     gh
     tmux
     neovim
     ripgrep
     lazygit
+    zenity
     kitty
     hurl
-    jq
 
+    brave
     spotify
     discord
     inkscape

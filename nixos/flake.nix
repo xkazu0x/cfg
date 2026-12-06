@@ -2,9 +2,9 @@
   description = "lastdayonearth";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     fetch.url = "github:areofyl/fetch";
@@ -14,15 +14,15 @@
     helium.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, ... }@inputs:
   let
     system_make = { system, host, user }:
-    inputs.nixpkgs.lib.nixosSystem {
-      system = system;
+    nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [
+        { nixpkgs.hostPlatform.system = system; }
         ./hosts/${host}/default.nix
-        inputs.home-manager.nixosModules.home-manager
+        home-manager.nixosModules.home-manager
         {
           networking.hostName = host;
           home-manager = {
