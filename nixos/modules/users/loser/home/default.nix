@@ -76,6 +76,7 @@ in
     file:///home/loser/Downloads Downloads
     file:///home/loser/Music Music
     file:///home/loser/Pictures Pictures
+    file:///home/loser/Projects Projects
     file:///home/loser/Videos Videos
   '';
 

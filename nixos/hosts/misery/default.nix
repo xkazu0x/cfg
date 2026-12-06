@@ -5,7 +5,7 @@
     ./hardware-configuration.nix
     ../../modules/system/core/default.nix
     ../../modules/hardware/nvidia/default.nix
-    ../../modules/compositors/niri/default.nix
+    ../../modules/compositor/niri/default.nix
     ../../modules/gaming/default.nix
   ];
 
