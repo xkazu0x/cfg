@@ -12,6 +12,7 @@ return {
     require("telescope").setup({
       defaults = {
         file_ignore_patterns = {
+          ".class", ".jar",
           -- ".git", ".obj",
           -- ".pdb", ".exp", ".lib", ".dll", ".exe",
           -- ".so"
