@@ -10,7 +10,7 @@
   ];
 
   # --- Kernel ----------------------------------------------------------------
-  # kernelPackages = pkgs.linuxPackages_xanmod_latest;
+  # kernelPackages = pkgs.linuxPackages_xanmod;
   boot.kernelPackages = pkgs.linuxPackages_zen;
 
   # --- Display Manager -------------------------------------------------------
