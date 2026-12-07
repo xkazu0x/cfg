@@ -35,7 +35,7 @@
 
   programs.java = {
     enable = true;
-    package = pkgs.jdk21_headless;
+    package = pkgs.jdk21;
   };
 
   virtualisation.docker.enable = true;
@@ -51,8 +51,10 @@
     clang-tools
     nodejs
 
+    jdk17
+    jdk21
+    jdk25
     lombok
-    jdk21_headless
     jdt-language-server
     jetbrains.idea
 
